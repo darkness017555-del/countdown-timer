@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Countdown Timer</title>
+
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: Arial, sans-serif;
+        overflow: hidden; /* Prevent scrolling */
+    }
+
+    /* Fullscreen video background */
+    #bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+
+    /* Text content */
+    .content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        color: #fff;
+        padding-top: 120px;
+        text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    #countdown {
+        font-size: 3em;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- 🔥 Background Video -->
+<video id="bg-video" autoplay muted loop playsinline>
+    <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="content">
+    <h1>CPK PICNIC</h1>
+    <h2>Countdown</h2>
+    <div id="countdown">Loading...</div>
+</div>
+
+<script>
+    const targetDate = new Date("2025-12-19 00:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const timeLeft = targetDate - now;
+
+        if (timeLeft <= 0) {
+            document.getElementById("countdown").innerHTML = "Time's up!";
+            return;
+        }
+
+        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+</body>
+</html>
